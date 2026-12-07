@@ -12,6 +12,39 @@ import java.io.ObjectOutputStream;
 import java.io.IOException;
 
 public class SmartMusical {
+    public ArrayList<AlatMusik> getDaftarAlatMusik() {
+        return new ArrayList<>(daftarAlatMusik);
+    }
+    
+    public ArrayList<Pelanggan> getDaftarPelanggan() {
+        return new ArrayList<>(dataPelanggan.values());
+    }
+    
+    public void siapkanDataAwal() {
+        if (daftarAlatMusik.isEmpty()) {
+            try {
+                tambahAlatMusik(new Gitar("Gitar Akustik", 1500000, 2024, 6));
+                tambahAlatMusik(new Piano("Piano Digital", 4500000, 2023, 88));
+                tambahAlatMusik(new Drum("Drum Akustik", 3200000, 2022, 5));
+                tambahAlatMusik(new Biola("Biola Pemula", 1200000, 2025, 4));
+                
+            } catch (AlatMusikException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+
+        if (dataPelanggan.isEmpty()) {
+            try {
+                tambahPelanggan(new Pelanggan("P001", "Andi"));
+                tambahPelanggan(new Pelanggan("P002", "Budi"));
+                tambahPelanggan(new Pelanggan("P003", "Citra"));
+
+            } catch (AlatMusikException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+    
     private final ArrayList<AlatMusik> daftarAlatMusik;
     private final HashMap<String, Pelanggan> dataPelanggan;
     private final RuangPenyimpanan ruangPenyimpanan;
