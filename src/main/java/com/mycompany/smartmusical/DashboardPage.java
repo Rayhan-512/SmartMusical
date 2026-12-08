@@ -1,5 +1,7 @@
 package com.mycompany.smartmusical;
 
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -362,7 +364,41 @@ public class DashboardPage {
             tampilkanPesan(Alert.AlertType.INFORMATION, "Simpan Data", "Perintah penyimpanan telah dijalankan. " + "Periksa Output NetBeans untuk statusnya.");
         });
 
-        VBox formBox = new VBox(12, formTitle, form, tambahButton, simpanButton);
+        Button bukaFormFXML = new Button("Buka Form Alat Musik (FXML)");
+        
+        bukaFormFXML.setMaxWidth(Double.MAX_VALUE);
+        
+        bukaFormFXML.setStyle("-fx-background-color: #64748b;" + "-fx-text-fill: white;");
+        bukaFormFXML.setOnAction(event -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(
+                        DashboardPage.class.getResource("/com/mycompany/smartmusical/FormAlatMusik.fxml"));
+                
+                Parent halaman = loader.load();
+                
+                FormAlatMusikController controller = loader.getController();
+                
+                controller.setSistem(sistem);
+                
+                Stage formStage = new Stage();
+                
+                formStage.setTitle("Form Tambah Alat Musik");
+                formStage.initOwner(stage);
+                formStage.setScene(new Scene(halaman));
+                
+                formStage.setOnHidden(e -> {                    
+                    dataAlat.setAll(sistem.getDaftarAlatMusik());
+                    perbaruiRingkasan.run();
+                });
+                formStage.show();
+            
+            } catch (Exception e) {
+                tampilkanPesan(Alert.AlertType.ERROR, "Kesalahan", "Form tidak dapat dibuka: " + e.getMessage());
+                e.printStackTrace();
+            }
+        });
+        
+        VBox formBox = new VBox(12, formTitle, bukaFormFXML, form, tambahButton, simpanButton);
 
         formBox.setPadding(new Insets(15));
         formBox.setPrefWidth(240);
