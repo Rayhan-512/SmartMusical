@@ -1,5 +1,12 @@
-package com.mycompany.smartmusical;
+package com.mycompany.smartmusical.model;
 
+/**
+ * Merepresentasikan transaksi peminjaman alat musik yang dilakukan
+ * oleh pelanggan dalam sistem SmartMusical.
+ */
+
+import com.mycompany.smartmusical.model.Pelanggan;
+import com.mycompany.smartmusical.model.AlatMusik;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;

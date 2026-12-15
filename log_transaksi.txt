@@ -12,3 +12,17 @@ ID Pelanggan    : P003
 Nama Alat Musik : Biola Pemula
 Status          : Peminjaman berhasil diproses.
 ----------------------------------------
+Nomor Transaksi : TRX1
+Waktu           : 15-12-2026 04:54:55
+Nama Pelanggan  : Citra
+ID Pelanggan    : P003
+Nama Alat Musik : Piano Digital
+Status          : Peminjaman berhasil diproses.
+----------------------------------------
+Nomor Transaksi : TRX1
+Waktu           : 15-12-2026 05:28:25
+Nama Pelanggan  : Andi
+ID Pelanggan    : P001
+Nama Alat Musik : Piano Digital
+Status          : Peminjaman berhasil diproses.
+----------------------------------------

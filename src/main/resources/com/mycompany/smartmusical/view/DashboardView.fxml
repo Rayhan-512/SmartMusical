@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.smartmusical.controller.DashboardController"
+            prefWidth="1100"
+            prefHeight="700"
+            style="-fx-background-color: #f4f6f9;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              spacing="20"
+              style="-fx-background-color: white;">
+
+            <padding>
+                <Insets top="18" right="25" bottom="18" left="25"/>
+            </padding>
+
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+
+                <Label text="Dashboard SmartMusical"
+                       style="-fx-font-size: 25px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #1e3a5f;"/>
+
+                <Label fx:id="lblPetugas"
+                       text="Sistem Manajemen Alat Musik dan Pelanggan"
+                       style="-fx-text-fill: #666666;"/>
+
+                <HBox spacing="25">
+
+                    <Label fx:id="lblJumlahAlat"
+                           text="Jumlah Alat Musik: 0"/>
+
+                    <Label fx:id="lblJumlahPelanggan"
+                           text="Jumlah Pelanggan: 0"/>
+
+                </HBox>
+
+            </VBox>
+
+            <Button fx:id="simpanButton"
+                    text="Simpan Data"
+                    onAction="#handleSimpanData"/>
+
+            <Button fx:id="logoutButton"
+                    text="Logout"
+                    onAction="#handleLogout"
+                    style="-fx-background-color: #c0392b;
+                           -fx-text-fill: white;"/>
+
+        </HBox>
+    </top>
+
+    <center>
+
+        <TabPane fx:id="tabPane">
+
+            <tabs>
+
+                <Tab text="Daftar Alat Musik" closable="false">
+
+                    <VBox spacing="12">
+
+                        <padding>
+                            <Insets top="15" right="15"
+                                    bottom="15" left="15"/>
+                        </padding>
+
+                        <HBox spacing="12">
+
+                            <TextField fx:id="pencarianField"
+                                       promptText="Cari nama alat musik..."
+                                       onKeyReleased="#handlePencarian"
+                                       HBox.hgrow="ALWAYS"/>
+
+                            <Button text="Tambah Alat Musik"
+                                    onAction="#handleBukaFormAlat"/>
+
+                        </HBox>
+
+                        <TableView fx:id="alatTable"
+                                   VBox.vgrow="ALWAYS">
+
+                            <columns>
+
+                                <TableColumn fx:id="namaColumn"
+                                             text="Nama Alat Musik"
+                                             prefWidth="220"/>
+
+                                <TableColumn fx:id="jenisColumn"
+                                             text="Jenis"
+                                             prefWidth="150"/>
+
+                                <TableColumn fx:id="hargaColumn"
+                                             text="Harga"
+                                             prefWidth="180"/>
+
+                                <TableColumn fx:id="tahunColumn"
+                                             text="Tahun Produksi"
+                                             prefWidth="160"/>
+
+                            </columns>
+
+                        </TableView>
+
+                    </VBox>
+
+                </Tab>
+
+                <Tab text="Daftar Pelanggan" closable="false">
+
+                    <VBox spacing="12">
+
+                        <padding>
+                            <Insets top="15" right="15"
+                                    bottom="15" left="15"/>
+                        </padding>
+
+                        <Label text="Data Pelanggan"
+                               style="-fx-font-size: 20px;
+                                      -fx-font-weight: bold;"/>
+
+                        <TableView fx:id="pelangganTable"
+                                   VBox.vgrow="ALWAYS">
+
+                            <columns>
+
+                                <TableColumn fx:id="idColumn"
+                                             text="ID Pelanggan"
+                                             prefWidth="200"/>
+
+                                <TableColumn fx:id="namaPelangganColumn"
+                                             text="Nama Pelanggan"
+                                             prefWidth="300"/>
+
+                            </columns>
+
+                        </TableView>
+
+                    </VBox>
+
+                </Tab>
+
+                <Tab text="Transaksi Peminjaman" closable="false">
+
+                    <VBox spacing="15"
+                          maxWidth="600"
+                          alignment="TOP_LEFT">
+
+                        <padding>
+                            <Insets top="25" right="25"
+                                    bottom="25" left="25"/>
+                        </padding>
+
+                        <Label text="Form Transaksi Peminjaman"
+                               style="-fx-font-size: 20px;
+                                      -fx-font-weight: bold;"/>
+
+                        <Label text="Pilih Pelanggan"/>
+
+                        <ComboBox fx:id="pelangganComboBox"
+                                  promptText="Pilih ID pelanggan"
+                                  maxWidth="Infinity"/>
+
+                        <Label text="Pilih Alat Musik"/>
+
+                        <ComboBox fx:id="alatComboBox"
+                                  promptText="Pilih alat musik"
+                                  maxWidth="Infinity"/>
+
+                        <Button text="Proses Peminjaman"
+                                onAction="#handleProsesPinjam"
+                                maxWidth="Infinity"
+                                style="-fx-background-color: #1e3a5f;
+                                       -fx-text-fill: white;"/>
+
+                        <Label text="Hasil Transaksi"/>
+
+                        <TextArea fx:id="hasilTransaksiArea"
+                                  editable="false"
+                                  wrapText="true"
+                                  prefRowCount="9"
+                                  VBox.vgrow="ALWAYS"/>
+
+                    </VBox>
+
+                </Tab>
+
+                <Tab text="Riwayat Transaksi" closable="false">
+
+                    <VBox spacing="12">
+
+                        <padding>
+                            <Insets top="20" right="20"
+                                    bottom="20" left="20"/>
+                        </padding>
+
+                        <Label text="Riwayat Transaksi"
+                               style="-fx-font-size: 20px;
+                                      -fx-font-weight: bold;"/>
+
+                        <Button text="Muat Riwayat Transaksi"
+                                onAction="#handleMuatLog"
+                                maxWidth="200"/>
+
+                        <TextArea fx:id="logTransaksiArea"
+                                  editable="false"
+                                  wrapText="true"
+                                  VBox.vgrow="ALWAYS"
+                                  promptText="Riwayat transaksi akan ditampilkan di sini."/>
+
+                    </VBox>
+
+                </Tab>
+
+            </tabs>
+
+        </TabPane>
+
+    </center>
+
+    <bottom>
+
+        <HBox padding="10" alignment="CENTER_LEFT">
+
+            <Label fx:id="lblStatus"
+                   text="SmartMusical siap digunakan."
+                   style="-fx-text-fill: #555555;"/>
+
+        </HBox>
+
+    </bottom>
+
+</BorderPane>

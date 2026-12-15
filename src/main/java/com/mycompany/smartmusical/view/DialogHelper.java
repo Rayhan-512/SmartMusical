@@ -1,4 +1,9 @@
-package com.mycompany.smartmusical;
+package com.mycompany.smartmusical.view;
+
+/**
+ * Menyediakan bantuan untuk menampilkan dialog atau pesan kepada pengguna
+ * dalam aplikasi SmartMusical.
+ */
 
 import java.util.Optional;
 import javafx.scene.control.Alert;

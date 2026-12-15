@@ -1,4 +1,13 @@
-package com.mycompany.smartmusical;
+package com.mycompany.smartmusical.model;
+
+/**
+ * Class AlatMusik merupakan class induk
+ * yang menjadi dasar berbagai jenis alat musik.
+ *
+ * Class ini menyimpan informasi umum alat musik.
+ *
+ * @author SmartMusical
+ */
 
 public abstract class AlatMusik implements java.io.Serializable {
 
@@ -7,6 +16,7 @@ public abstract class AlatMusik implements java.io.Serializable {
     private double harga;
     private int tahunProduksi;
     private static int totalAlatMusik = 0;
+    private String deskripsi;
 
     public AlatMusik(String nama, double harga, int tahunProduksi) {
         setNama(nama);
@@ -62,6 +72,10 @@ public abstract class AlatMusik implements java.io.Serializable {
 
     public static void setTotalAlatMusik(int total) {
         totalAlatMusik = total;
+    }
+    
+    public String getDeskripsi() {
+        return deskripsi;
     }
 
     public void tampilkanInfo() {

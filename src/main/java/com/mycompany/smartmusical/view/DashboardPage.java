@@ -1,5 +1,21 @@
-package com.mycompany.smartmusical;
+package com.mycompany.smartmusical.view;
 
+/**
+ * Menyediakan tampilan halaman dashboard SmartMusical yang digunakan
+ * untuk menampilkan informasi dan fitur utama aplikasi.
+ */
+
+import com.mycompany.smartmusical.view.LoginPage;
+import com.mycompany.smartmusical.controller.FormAlatMusikController;
+import com.mycompany.smartmusical.model.TransaksiPeminjaman;
+import com.mycompany.smartmusical.model.SmartMusical;
+import com.mycompany.smartmusical.model.Piano;
+import com.mycompany.smartmusical.model.Pelanggan;
+import com.mycompany.smartmusical.model.Gitar;
+import com.mycompany.smartmusical.model.Drum;
+import com.mycompany.smartmusical.model.Biola;
+import com.mycompany.smartmusical.model.AlatMusikException;
+import com.mycompany.smartmusical.model.AlatMusik;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import java.io.IOException;
@@ -70,13 +86,16 @@ public class DashboardPage {
         TableColumn<AlatMusik, String> kolomHarga = new TableColumn<>("Harga");
         kolomHarga.setCellValueFactory(data -> new SimpleStringProperty(String.format("Rp %,.0f", data.getValue().getHarga())));
         TableColumn<AlatMusik, String> kolomTahun = new TableColumn<>("Tahun Produksi");
-        kolomTahun.setCellValueFactory(data -> new SimpleStringProperty(String.valueOf(data.getValue().getTahunProduksi())));
-        tabelAlat.getColumns().addAll(kolomNama, kolomJenis, kolomHarga, kolomTahun);
+        kolomTahun.setCellValueFactory(data -> new SimpleStringProperty(String.valueOf(data.getValue().getTahunProduksi())));   
+        TableColumn<AlatMusik, String> kolomDeskripsi = new TableColumn<>("Deskripsi");
+        kolomDeskripsi.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDeskripsi()));
+        tabelAlat.getColumns().addAll(kolomNama, kolomJenis, kolomHarga, kolomTahun, kolomDeskripsi);
         
         kolomNama.setPrefWidth(150);
         kolomJenis.setPrefWidth(90);
         kolomHarga.setPrefWidth(120);
         kolomTahun.setPrefWidth(110);
+        kolomDeskripsi.setPrefWidth(200);
         
         TextField pencarian = new TextField();
         pencarian.setPromptText("Cari nama alat musik...");
@@ -166,7 +185,7 @@ public class DashboardPage {
                 hasilTransaksi.setText(
                         "TRANSAKSI BERHASIL\n\n" + "ID Pelanggan : " + pelanggan.getId() + "\n" +
                         "Nama         : " + pelanggan.getNama() + "\n" + "Alat Musik   : " + alat.getNama() + "\n" +
-                        "Status       : Peminjaman berhasil diproses.\n\n" + "Riwayat transaksi dicatat ke log_transaksi.txt.");
+                        "Status       : Peminjaman berhasil diproses.\n\n" + "Riwayat transaksi telah berhasil dicatat.");
                 
                 pilihPelanggan.setValue(null);
                 pilihAlat.setValue(null);
@@ -361,10 +380,10 @@ public class DashboardPage {
         simpanButton.setOnAction(event -> {
             sistem.simpanDataKeFile();
 
-            tampilkanPesan(Alert.AlertType.INFORMATION, "Simpan Data", "Perintah penyimpanan telah dijalankan. " + "Periksa Output NetBeans untuk statusnya.");
+            tampilkanPesan(Alert.AlertType.INFORMATION, "Simpan Data", "Data telah berhasil disimpan.");
         });
 
-        Button bukaFormFXML = new Button("Buka Form Alat Musik (FXML)");
+        Button bukaFormFXML = new Button("Buka Form Alat Musik");
         
         bukaFormFXML.setMaxWidth(Double.MAX_VALUE);
         
@@ -372,7 +391,7 @@ public class DashboardPage {
         bukaFormFXML.setOnAction(event -> {
             try {
                 FXMLLoader loader = new FXMLLoader(
-                        DashboardPage.class.getResource("/com/mycompany/smartmusical/FormAlatMusik.fxml"));
+                        DashboardPage.class.getResource("/com/mycompany/smartmusical/view/FormAlatMusik.fxml"));
                 
                 Parent halaman = loader.load();
                 

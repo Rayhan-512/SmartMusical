@@ -1,4 +1,9 @@
-package com.mycompany.smartmusical;
+package com.mycompany.smartmusical.model;
+
+/**
+ * Mengelola informasi dan penyimpanan koleksi alat musik dalam sistem
+ * SmartMusical.
+ */
 
 public class RuangPenyimpanan implements java.io.Serializable {
     private static final long serialVersionUID = 1L;

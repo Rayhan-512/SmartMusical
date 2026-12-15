@@ -14,7 +14,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/26.0.1"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.mycompany.smartmusical.FormAlatMusikController"
+      fx:controller="com.mycompany.smartmusical.controller.FormAlatMusikController"
       spacing="15"
       alignment="CENTER"
       prefWidth="600"

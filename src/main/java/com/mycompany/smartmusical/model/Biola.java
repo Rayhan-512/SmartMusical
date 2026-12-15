@@ -1,4 +1,11 @@
-package com.mycompany.smartmusical;
+package com.mycompany.smartmusical.model;
+
+/**
+ * Merepresentasikan alat musik biola dalam sistem SmartMusical.
+ * Class ini merupakan turunan dari class AlatMusik.
+ */
+
+import com.mycompany.smartmusical.model.AlatMusik;
 
 public class Biola extends AlatMusik implements DapatDimainkan, DapatDirawat {
     private int jumlahSenar;

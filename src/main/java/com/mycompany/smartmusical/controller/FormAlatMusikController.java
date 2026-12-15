@@ -1,6 +1,18 @@
+package com.mycompany.smartmusical.controller;
 
-package com.mycompany.smartmusical;
+/**
+ * Mengatur proses pengisian dan pengolahan formulir alat musik,
+ * termasuk penerimaan input dan validasi data dari pengguna.
+ */
 
+import com.mycompany.smartmusical.view.DialogHelper;
+import com.mycompany.smartmusical.model.SmartMusical;
+import com.mycompany.smartmusical.model.Piano;
+import com.mycompany.smartmusical.model.Gitar;
+import com.mycompany.smartmusical.model.Drum;
+import com.mycompany.smartmusical.model.Biola;
+import com.mycompany.smartmusical.model.AlatMusikException;
+import com.mycompany.smartmusical.model.AlatMusik;
 import java.time.LocalDate;
 import java.util.Optional;
 import java.util.regex.Pattern;

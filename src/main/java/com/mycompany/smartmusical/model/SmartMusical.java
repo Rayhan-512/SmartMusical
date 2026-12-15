@@ -1,5 +1,21 @@
-package com.mycompany.smartmusical;
+package com.mycompany.smartmusical.model;
 
+/**
+ * Merupakan class utama yang mengelola proses dan data dalam sistem
+ * SmartMusical, termasuk koleksi alat musik, data pelanggan, transaksi,
+ * serta penyimpanan data.
+ */
+
+import com.mycompany.smartmusical.model.RuangPenyimpanan;
+import com.mycompany.smartmusical.model.Piano;
+import com.mycompany.smartmusical.model.Pelanggan;
+import com.mycompany.smartmusical.model.Gitar;
+import com.mycompany.smartmusical.model.Drum;
+import com.mycompany.smartmusical.model.DapatDirawat;
+import com.mycompany.smartmusical.model.DapatDimainkan;
+import com.mycompany.smartmusical.model.Biola;
+import com.mycompany.smartmusical.model.AlatMusikException;
+import com.mycompany.smartmusical.model.AlatMusik;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -10,6 +26,9 @@ import java.io.FileOutputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class SmartMusical {
     public ArrayList<AlatMusik> getDaftarAlatMusik() {
@@ -18,6 +37,22 @@ public class SmartMusical {
     
     public ArrayList<Pelanggan> getDaftarPelanggan() {
         return new ArrayList<>(dataPelanggan.values());
+    }
+    
+    public String bacaLogTransaksiTeks() throws IOException {
+    Path lokasiLog = Path.of(FILE_LOG);
+    
+    if (!Files.exists(lokasiLog)) {
+        return "Belum ada file riwayat transaksi.";
+    }
+
+    String isiLog = Files.readString(lokasiLog, StandardCharsets.UTF_8);
+
+    if (isiLog.isBlank()) {
+        return "Belum ada riwayat transaksi.";
+    }
+    
+        return isiLog;
     }
     
     public void siapkanDataAwal() {

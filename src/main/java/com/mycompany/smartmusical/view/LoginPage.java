@@ -1,5 +1,11 @@
-package com.mycompany.smartmusical;
+package com.mycompany.smartmusical.view;
 
+/**
+ * Menyediakan tampilan halaman login aplikasi SmartMusical
+ * sebagai antarmuka bagi pengguna untuk masuk ke dalam sistem.
+ */
+
+import com.mycompany.smartmusical.model.SmartMusical;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;

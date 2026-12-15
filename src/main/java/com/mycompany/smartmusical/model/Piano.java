@@ -1,4 +1,13 @@
-package com.mycompany.smartmusical;
+package com.mycompany.smartmusical.model;
+
+/**
+ * Merepresentasikan alat musik piano dalam sistem SmartMusical.
+ * Class ini merupakan turunan dari class AlatMusik.
+ */
+
+import com.mycompany.smartmusical.model.DapatDirawat;
+import com.mycompany.smartmusical.model.DapatDimainkan;
+import com.mycompany.smartmusical.model.AlatMusik;
 
 public class Piano extends AlatMusik implements DapatDimainkan, DapatDirawat {
     private int jumlahTuts;
